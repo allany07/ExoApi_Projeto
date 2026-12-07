@@ -1,0 +1,51 @@
+@ExoApi_HostAddress = https://localhost:7001
+
+### Listar projetos
+GET {{ExoApi_HostAddress}}/api/projetos
+Accept: application/json
+
+### Consultar projeto por ID
+GET {{ExoApi_HostAddress}}/api/projetos/1
+Accept: application/json
+
+### Login (usuário inicial)
+POST {{ExoApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@exoapi.com",
+  "senha": "Admin@123"
+}
+
+### Após o login, copie o token e substitua SEU_TOKEN
+@token = SEU_TOKEN
+
+### Cadastrar projeto
+POST {{ExoApi_HostAddress}}/api/projetos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Novo projeto",
+  "descricao": "Projeto cadastrado para teste",
+  "status": "Planejado",
+  "dataInicio": "2026-12-10",
+  "dataFim": "2027-02-10"
+}
+
+### Atualizar projeto
+PUT {{ExoApi_HostAddress}}/api/projetos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Projeto atualizado",
+  "descricao": "Descrição atualizada",
+  "status": "Em andamento",
+  "dataInicio": "2026-12-10",
+  "dataFim": "2027-02-10"
+}
+
+### Excluir projeto (somente Admin)
+DELETE {{ExoApi_HostAddress}}/api/projetos/1
+Authorization: Bearer {{token}}
